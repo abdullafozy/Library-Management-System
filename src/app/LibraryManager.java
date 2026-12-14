@@ -1,77 +1,45 @@
 package app;
 
-import java.util.ArrayList;
+import java.util.ArrayList; //نخزن مجموعة من عناصر المكتبة
 import model.LibraryItem;
 
 public class LibraryManager {
 
-    public LibraryManager() {
-        items = new ArrayList<>();
-    }
-
-    private ArrayList<LibraryItem> items;
+    private final ArrayList<LibraryItem> items = new ArrayList<>();     //تخزين عناصر المكتبة
 
     public LibraryItem findItemById(int id) {
-
         for (LibraryItem item : items) {
-
             if (item.getId() == id) {
                 return item;
             }
-
         }
         return null;
-
     }
 
     public boolean addItem(LibraryItem item) {
-        if (item == null) {
+        if (item == null || findItemById(item.getId()) != null) {
             return false;
         }
-        if (findItemById(item.getId()) != null) {
-            return false;
-        } else {
-            items.add(item);
-            return true;
-        }
-
+        items.add(item);
+        return true;
     }
 
     public boolean borrowItem(int id) {
-
         LibraryItem item = findItemById(id);
-
-        if (item == null) {
-            return false;
-        }
-
-        return item.borrow();
+        return item != null && item.borrow();
     }
 
     public boolean returnItem(int id) {
-
         LibraryItem item = findItemById(id);
-
-        if (item == null) {
-            return false;
-        }
-
-        return item.returnItem();
+        return item != null && item.returnItem();
     }
 
     public int calculateLateFee(int id, int daysLate) {
         LibraryItem item = findItemById(id);
-        if (item != null) {
-            return item.calculateLateFee(daysLate);
-        } else {
-            return -1;
-        }
-
+        return item == null ? -1 : item.calculateLateFee(daysLate);
     }
 
     public ArrayList<LibraryItem> getAllItems() {
         return new ArrayList<>(items);
-
     }
-
 }

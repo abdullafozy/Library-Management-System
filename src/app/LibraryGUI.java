@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package app;
 
 import java.awt.BorderLayout;
@@ -112,7 +108,7 @@ public class LibraryGUI extends javax.swing.JFrame {
         formPanel.add(new JLabel(""));
         formPanel.add(addBookButton);
     }
-    
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -132,10 +128,6 @@ public class LibraryGUI extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    
-
-                           
 
     public static void main(String args[]) {
         try {
@@ -157,13 +149,8 @@ public class LibraryGUI extends javax.swing.JFrame {
         );
     }
 
-                       
 }
 
-        
-
-        
-    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     // End of variables declaration//GEN-END:variables

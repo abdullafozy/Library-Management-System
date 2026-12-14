@@ -2,17 +2,19 @@ package model;
 
 public abstract class LibraryItem {
 
-    private int id;
+    private final int id;
     private String title;
-    private boolean isBorrowed;
+    private boolean borrowed;
+//    استخدمنا private علشان نطبق مفهوم Encapsulation.
+//
+//يعني نخلي البيانات محمية من التعديل المباشر من خارج الكلاس .
 
-    public LibraryItem(int id, String title) {
-        this.id = id;
-        this.title = title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
+    public LibraryItem(int id, String title) {        //الـ Constructor مسؤول عن تجهيز الـ Object وقت إنشائه.              
+        if (id <= 0) {
+            throw new IllegalArgumentException("ID must be a positive number.");
+        }   //قيمة غير صالحة
+        this.id = id;       //الـ Variable الموجودة داخل الـ Object.
+        setTitle(title);   //method call
     }
 
     public int getId() {
@@ -23,36 +25,54 @@ public abstract class LibraryItem {
         return title;
     }
 
-    public boolean isBorrowed() {
-        return isBorrowed;
+    public void setTitle(String title) {       //Method Declaration
+        this.title = requireText(title, "Title");     //requireTex() تتأكد إن القيمة صحيحة
     }
 
-    public boolean borrow() {
-        if (isBorrowed) {
+    public boolean isBorrowed() {
+        return borrowed;
+    }
+
+    public boolean borrow() {    //وظيفتها استعارة العنصر
+        if (borrowed) {
             return false;
-        } else {
-            isBorrowed = true;
-            return true;
         }
+        borrowed = true;
+        return true;
     }
 
     public boolean returnItem() {
-        if (!isBorrowed) {
+        if (!borrowed) {
             return false;
-        } else {
-            isBorrowed = false;
-            return true;
         }
+        borrowed = false;
+        return true;
     }
 
-    public abstract String getDetails();
+    public abstract String getDetails();       // Each subclass decides how to describe itself and what it charges
 
-    public int calculateLateFee(int daysLate) {
-        if (daysLate < 0) {
-            System.out.println("enter right number");
-            return 0;
+    public abstract int calculateLateFee(int daysLate);
+
+    protected static String requireText(String value, String field) {
+        if (value == null || value.isBlank()) {            //value.isBlank() يعني النص فاضي أو مكون من مسافات فقط.
+            throw new IllegalArgumentException(field + " is required.");
         }
-        int delay = daysLate * 5;
-        return delay;
+        return value.trim();     //بتشيل المسافات الزائدة من بداية ونهاية النص
+    }
+
+    protected static int requireValidDays(int daysLate) {       //protected لأننا عايزين الـ Child Classes تقدر تستخدمها، وفي نفس الوقت مش عايزينها تكون متاحة بشكل عام لكل الكلاسات.
+        if (daysLate < 0) {
+            throw new IllegalArgumentException("Days late cannot be negative.");
+        }
+        return daysLate;
+    }
+    //requireValidDays تتأكد إن عدد أيام التأخير مش بالسالب
+
+    @Override        //الـ Child Class بتعيد تعريف Method موجودة في الـ Parent Class.
+    public String toString() {   //نعرض تفاصيل الكتاب وحالته
+        return getDetails() + (borrowed ? "  [Borrowed]" : "  [Available]");
     }
 }
+        //Abstraction             
+//هي إخفاء تفاصيل التنفيذ (Implementation Details)، وإظهار الوظائف الأساسية التي يحتاج المستخدم إلى التعامل معها.
+//يعني نهتم بـ What an object does وليس How it does it.
